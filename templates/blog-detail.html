@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ blog.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            padding: 40px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .blog-container {
+            max-width: 700px;
+            background-color: #1f1f1f;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        p.description {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        img.blog-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div class="blog-container">
+        <h1>{{ blog.title }}</h1>
+        <p class="description">{{ blog.desscription }}</p>
+        {% if blog.blog_image %}
+            <img src="{{ blog.blog_image.url }}" alt="{{ blog.title }}" class="blog-image" />
+        {% endif %}
+    </div>
+</body>
+</html>

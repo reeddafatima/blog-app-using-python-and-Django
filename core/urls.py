@@ -1,55 +1,22 @@
-# from django.urls import path
-# from .views import (
-#     home,
-#     SignupView,
-#     LoginView,
-#     DashboardView,
-#     blog_list,
-#     blog_detail,
-#     CreateBlogView,
-#     logout_view,
-# )
-
-# urlpatterns = [
-#     # Core routes
-#     path("", home, name="home"),
-#     path("signup/", SignupView.as_view(), name="signup"),
-#     path("login/", LoginView.as_view(), name="login"),
-#     path("logout/", logout_view, name="logout"),
-#     path("dashboard/", DashboardView.as_view(), name="dashboard"),
-
-#     # Blog routes
-#     path("blogs/", blog_list, name="blog_list"),
-#     path("blogs/<int:pk>/", blog_detail, name="blog_detail"),
-#     path("create-blog/", CreateBlogView.as_view(), name="create_blog"),
-# ]
-
 from django.urls import path
 from .views import (
-    home,
-    SignupView,
-    LoginView,
-    DashboardView,
-    blog_list,
-    blog_detail,
-    CreateBlogView,
-    update_blog,
-    delete_blog,
-    logout_view,
+    home, SignUpView, LoginView, DashboardView,
+    BloDetailView, CreateBlogView, EditBlogView, delete_blog,
+    forgot_password, verify_otp, reset_password
 )
 
 urlpatterns = [
-    # Core routes
-    path("", home, name="home"),
-    path("signup/", SignupView.as_view(), name="signup"),
-    path("login/", LoginView.as_view(), name="login"),
-    path("logout/", logout_view, name="logout"),
-    path("dashboard/", DashboardView.as_view(), name="dashboard"),
+    path('', home, name='home'),
+    path('signup/', SignUpView.as_view(), name='signup'),
+    path('login/', LoginView.as_view(), name='login'),
+    path('dashboard/', DashboardView.as_view(), name='dashboard'),
+    path('blog-detail/<int:id>', BloDetailView.as_view(), name='blog-detail'),
+    path('create-blog/', CreateBlogView.as_view(), name='create-blog'),
+    path('update-blog/<int:id>', EditBlogView.as_view(), name='update-blog'),
+    path('delete-blog/<int:id>', delete_blog, name='delete-blog'),
 
-    # Blog routes
-    path("blogs/", blog_list, name="blog-list"),
-    path("blogs/create/", CreateBlogView.as_view(), name="create-blog"),
-    path("blogs/<int:pk>/", blog_detail, name="blog_detail"),
-    path("blogs/<int:id>/update/", update_blog, name="update-blog"),
-    path("blogs/<int:id>/delete/", delete_blog, name="delete-blog"),
+    # password reset related urls
+    path("forgot-password/", forgot_password, name="forgot_password"),
+    path("verify-otp/", verify_otp, name="verify_otp"),
+    path("reset-password/", reset_password, name="reset_password"),
 ]

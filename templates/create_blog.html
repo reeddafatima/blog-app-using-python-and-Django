@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Create</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background-color: #1f1f1f;
+            border: none;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+        .form-control {
+            background-color: #2c2c2c;
+            color: white;
+            border: 1px solid #444;
+        }
+        .form-control::placeholder {
+            color: #bbb;
+        }
+        .form-label {
+            margin-bottom: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3 class="text-center text-white mb-4">Create New Blog</h3>
+        
+        <form method="post" action="{% url 'create-blog' %}" enctype="multipart/form-data" >
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Title</label>
+                <input type="text" class="form-control" id="username"  name="title" placeholder="Enter Title" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Description</label>
+                <textarea class="form-control" id="email" name="desscription" placeholder="Enter Description" rows="4" required></textarea>
+            
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Image</label>
+                <input type="file" class="form-control" id="password" name="blog_image" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Create Blog</button>
+        </form>
+    </div>
+
+</body>
+</html>
